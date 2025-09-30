@@ -1,59 +1,31 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <title>シンプルカレンダー</title>
-  <style>
-    table { border-collapse: collapse; width: 100%; }
-    th, td { border: 1px solid #000; padding: 10px; text-align: center; }
-    th { background-color: #f0f0f0; }
-    td { height: 50px; }
-  </style>
+  <meta charset="utf-8">
+  <title>データ入力ページ</title>
 </head>
 <body>
-  <h1 id="monthYear"></h1>
-  <table id="calendar">
-    <thead>
-      <tr>
-        <th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th>
-      </tr>
-    </thead>
-    <tbody id="calendarBody">
-      <!-- 日付はここに追加 -->
-    </tbody>
-  </table>
+  <h1>データ入力</h1>
+
+  <label>名前: <input type="text" id="name"></label><br>
+  <label>年齢: <input type="number" id="age"></label><br>
+  <label>好きな色: <input type="text" id="color"></label><br><br>
+
+  <button onclick="saveData()">保存</button>
+  <br><br>
+
+  <a href="https://yukioroshi324.github.io/otameshi/">次のページへ</a>
 
   <script>
-    function createCalendar(year, month) {
-      const calendarBody = document.getElementById("calendarBody");
-      calendarBody.innerHTML = ""; // 既存をクリア
-
-      document.getElementById("monthYear").textContent = `${year}年 ${month+1}月`;
-
-      const firstDay = new Date(year, month, 1).getDay(); // 1日の曜日
-      const lastDate = new Date(year, month + 1, 0).getDate(); // 月末日
-
-      let date = 1;
-      for (let i = 0; i < 6; i++) { // 最大6行
-        const row = document.createElement("tr");
-        for (let j = 0; j < 7; j++) {
-          const cell = document.createElement("td");
-          if (i === 0 && j < firstDay) {
-            cell.textContent = "";
-          } else if (date > lastDate) {
-            cell.textContent = "";
-          } else {
-            cell.textContent = date;
-            date++;
-          }
-          row.appendChild(cell);
-        }
-        calendarBody.appendChild(row);
-      }
+    function saveData() {
+      const userData = {
+        name: document.getElementById("name").value,
+        age: document.getElementById("age").value,
+        color: document.getElementById("color").value
+      };
+      localStorage.setItem("userData", JSON.stringify(userData));
+      alert("データを保存しました！");
     }
-
-    const today = new Date();
-    createCalendar(today.getFullYear(), today.getMonth());
   </script>
 </body>
 </html>
